@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💼 Job Interview — Business English Lesson 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #27ae60; --red: #c0392b; --purple: #8e44ad;
+    --teal: #16a085; --orange: #e67e22; --blue: #2980b9;
+    --bg: #fdf6f0; --card: #fff; --text: #1a1a1a;
+    --muted: #666; --border: #e8ddd5;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  body { font-family: 'Noto Serif TC', Georgia, serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a5c35 0%, #8e1a0e 50%, #4a1a6b 100%);
+    padding: 32px 20px 26px; position: relative; overflow: hidden;
+  }
+  .header::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 80px);
+  }
+  .header-inner { max-width: 860px; margin: 0 auto; position: relative; }
+  .header-eyebrow { font-size: 10px; letter-spacing: 5px; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 8px; font-family: 'DM Mono', monospace; }
+  .header h1 { font-family: 'Playfair Display', serif; font-size: 34px; color: #fff; font-weight: 900; letter-spacing: 1px; }
+  .header-sub { color: rgba(255,255,255,0.75); margin-top: 6px; font-size: 14px; }
+
+  /* TABS */
+  .tab-bar { background: var(--card); box-shadow: 0 2px 12px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border); }
+  .tab-bar-inner { max-width: 860px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .tab-bar-inner::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    padding: 15px 18px; border: none; background: transparent; cursor: pointer;
+    font-size: 13px; font-family: inherit; color: #999; font-weight: 700;
+    border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s;
+  }
+  .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
+  .tab-btn:hover:not(.active) { color: #555; background: #faf8f6; }
+
+  /* MAIN */
+  .main { max-width: 860px; margin: 0 auto; padding: 28px 16px 80px; }
+
+  /* CHIPS */
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .chip {
+    padding: 5px 16px; border-radius: 20px; border: 2px solid; font-weight: 700;
+    font-size: 12px; cursor: pointer; transition: all 0.2s; background: transparent; font-family: inherit;
+  }
+  .chip.active { color: #fff !important; }
+
+  /* BADGE */
+  .badge { display: inline-block; color: #fff; border-radius: 20px; padding: 3px 12px; font-size: 11px; font-weight: 700; }
+
+  /* CARD */
+  .card {
+    background: var(--card); border-radius: 18px; padding: 24px 28px;
+    box-shadow: var(--shadow); margin-bottom: 22px; border: 1px solid var(--border);
+  }
+  .card-header { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .card-title { font-size: 16px; font-weight: 900; margin: 4px 0 12px; }
+  .card-note { font-size: 13px; color: var(--muted); font-style: italic; background: #f9f7f4; border-radius: 8px; padding: 7px 14px; margin-bottom: 14px; }
+
+  /* TRANSCRIPT */
+  .speakers-row { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+  .speaker-label { font-size: 13px; }
+  .dialogue-line { margin-bottom: 12px; line-height: 1.9; }
+  .speaker-tag { font-weight: 900; font-size: 15px; margin-right: 8px; }
+  .line-en { font-size: 15px; color: var(--text); }
+  .line-zh { font-size: 14px; color: #888; font-style: italic; padding-left: 26px; margin-top: 3px; border-left: 3px solid #f0e0d0; display: none; }
+  .mono-text { font-size: 15px; line-height: 2; color: #222; }
+  .toggle-zh-btn {
+    margin-top: 18px; padding: 7px 22px; border-radius: 20px;
+    font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.2s; font-family: inherit;
+    border-width: 2px; border-style: solid;
+  }
+
+  /* FILL BLANK */
+  .blank-item { margin-bottom: 20px; }
+  .blank-num { color: #ccc; font-size: 12px; margin-right: 6px; font-family: 'DM Mono', monospace; }
+  .blank-sentence { font-size: 15px; color: #333; line-height: 1.9; }
+  .blank-input {
+    border: 2px solid #ddd; border-radius: 8px; padding: 3px 12px;
+    width: 160px; font-size: 14px; outline: none; font-family: inherit;
+    transition: border-color 0.2s, background 0.2s; vertical-align: middle;
+  }
+  .blank-input:focus { border-color: #aaa; }
+  .blank-input.correct { border-color: var(--green); background: #f0fff4; }
+  .blank-input.wrong { border-color: var(--red); background: #fff5f5; }
+  .blank-feedback { font-size: 13px; margin-top: 4px; padding-left: 22px; }
+  .blank-hint { color: #bbb; font-size: 13px; padding-left: 22px; margin-top: 3px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .btn-primary { padding: 8px 26px; border-radius: 20px; border: none; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; transition: opacity 0.15s; }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-outline { padding: 8px 20px; border-radius: 20px; border: 2px solid; font-weight: 700; font-size: 14px; cursor: pointer; background: transparent; font-family: inherit; transition: all 0.2s; }
+  .btn-reset { padding: 8px 20px; border-radius: 20px; border: 2px solid #bbb; font-weight: 700; font-size: 14px; cursor: pointer; background: transparent; color: #888; font-family: inherit; }
+  .score-pill { padding: 8px 18px; border-radius: 20px; color: #fff; font-weight: 700; font-size: 14px; }
+
+  /* COMPREHENSION */
+  .comp-q { font-weight: 700; font-size: 15px; margin-bottom: 10px; color: #333; }
+  .comp-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
+  .comp-option {
+    background: #f9f9f9; border: 2px solid #eee; border-radius: 10px;
+    padding: 11px 14px; text-align: left; cursor: pointer; font-size: 14px;
+    font-family: inherit; font-weight: 400; transition: all 0.2s; color: #444;
+  }
+  .comp-option.selected { background: #eaf2ff; }
+  .comp-option.correct { background: #eafaf1; border-color: var(--green); color: var(--green); font-weight: 700; }
+  .comp-option.wrong { background: #fdf2f2; border-color: var(--red); color: var(--red); }
+
+  /* VOCAB */
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 13px; }
+  .vocab-card {
+    border-radius: 13px; padding: 18px; cursor: pointer; min-height: 120px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: all 0.25s; user-select: none;
+  }
+  .vocab-card.front { background: var(--card); border: 2px solid #f0e6d3; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+  .vocab-card.back { background: #2c3e50; border: 2px solid #2c3e50; }
+  .vocab-word { font-weight: 900; font-size: 18px; }
+  .vocab-meta { color: #ccc; font-size: 12px; margin-top: 4px; font-family: 'DM Mono', monospace; }
+  .vocab-flip-hint { color: #ddd; font-size: 11px; }
+  .vocab-zh { color: #f1c40f; font-weight: 700; font-size: 15px; }
+  .vocab-ex { color: #bdc3c7; font-size: 13px; margin-top: 8px; line-height: 1.65; }
+  .vocab-back-hint { color: #636e72; font-size: 11px; margin-top: 8px; }
+  .vocab-section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .vocab-count { color: #999; font-size: 13px; }
+  .vocab-section { margin-bottom: 34px; }
+
+  /* QUIZ */
+  .quiz-wrap { max-width: 520px; margin: 0 auto; }
+  .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .quiz-counter { font-size: 13px; color: #aaa; font-family: 'DM Mono', monospace; }
+  .quiz-score-badge { background: #f39c12; color: #fff; border-radius: 20px; padding: 4px 14px; font-weight: 700; font-size: 14px; }
+  .quiz-progress { width: 100%; height: 6px; background: #f0e6d3; border-radius: 3px; margin-bottom: 22px; }
+  .quiz-progress-bar { height: 100%; background: var(--red); border-radius: 3px; transition: width 0.3s; }
+  .quiz-card { background: var(--card); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); margin-bottom: 16px; }
+  .quiz-pron { font-size: 12px; color: #bbb; margin-bottom: 4px; font-family: 'DM Mono', monospace; }
+  .quiz-zh { font-size: 22px; font-weight: 900; color: #2c3e50; margin-bottom: 14px; }
+  .quiz-example { font-size: 14px; color: #666; line-height: 1.8; background: #fdf6f0; border-radius: 10px; padding: 13px 16px; }
+  .quiz-input {
+    width: 100%; padding: 13px 16px; border-radius: 12px; border: 2px solid #ddd;
+    font-size: 16px; outline: none; font-family: inherit; transition: border 0.2s; margin-bottom: 4px;
+  }
+  .quiz-input:focus { border-color: #aaa; }
+  .quiz-input.ok { border-color: var(--green); }
+  .quiz-input.no { border-color: var(--red); }
+  .quiz-result { font-weight: 700; font-size: 14px; margin: 8px 0 14px; }
+  .quiz-result.ok { color: var(--green); }
+  .quiz-result.no { color: var(--red); }
+  .btn-full { flex: 1; padding: 12px; border-radius: 20px; border: none; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; transition: opacity 0.15s; }
+  .btn-full:hover { opacity: 0.88; }
+  .quiz-done { text-align: center; padding: 52px 24px; background: var(--card); border-radius: 20px; box-shadow: var(--shadow); }
+  .quiz-done-emoji { font-size: 60px; }
+  .quiz-done-title { font-size: 24px; font-weight: 900; margin: 16px 0 8px; }
+  .quiz-done-score { font-size: 22px; font-weight: 700; }
+  .quiz-done-msg { color: #888; margin-top: 6px; }
+  .quiz-retry { margin-top: 24px; padding: 10px 36px; border-radius: 20px; background: var(--red); color: #fff; border: none; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; }
+
+  /* PHRASES */
+  .phrase-card {
+    background: var(--card); border-radius: 14px; padding: 18px 22px; margin-bottom: 13px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06); border-left-width: 4px; border-left-style: solid;
+  }
+  .phrase-header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .phrase-word { font-weight: 900; font-size: 17px; }
+  .phrase-zh-tag { font-size: 13px; background: #fef9c3; padding: 2px 10px; border-radius: 10px; border: 1px solid #f0d060; color: #6b5900; }
+  .phrase-ex { margin-top: 9px; font-size: 14px; color: var(--muted); line-height: 1.75; }
+  .pattern-card { background: var(--card); border-radius: 14px; padding: 18px 22px; margin-bottom: 13px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .pattern-tag { display: inline-block; color: #fff; border-radius: 8px; padding: 5px 16px; font-size: 14px; font-weight: 700; margin-bottom: 10px; font-family: 'DM Mono', monospace; }
+  .pattern-ex { color: #555; font-size: 14px; line-height: 1.8; }
+  .compensation-box { background: #2c3e50; border-radius: 16px; padding: 24px; margin-top: 10px; }
+  .compensation-title { font-weight: 700; font-size: 16px; margin-bottom: 16px; color: #f1c40f; }
+  .compensation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
+  .comp-item { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 14px; }
+  .comp-item-en { color: #ecf0f1; font-size: 14px; font-weight: 700; }
+  .comp-item-zh { color: #95a5a6; font-size: 13px; margin-top: 3px; }
+
+  .section-label { font-size: 12px; font-weight: 700; color: #999; letter-spacing: 2px; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 18px; }
+
+  @media (max-width: 480px) {
+    .comp-options { grid-template-columns: 1fr; }
+    .card { padding: 18px 16px; }
+    .quiz-zh { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-eyebrow">Business English · Lesson 3</div>
+    <h1>💼 Job Interview</h1>
+    <div class="header-sub">求職面試 ｜ 完整教材 Track 26–37</div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <div class="tab-bar-inner">
+    <button class="tab-btn active" onclick="switchTab(0)">📖 全文翻譯</button>
+    <button class="tab-btn" onclick="switchTab(1)">✏️ 填空練習</button>
+    <button class="tab-btn" onclick="switchTab(2)">📚 單字表</button>
+    <button class="tab-btn" onclick="switchTab(3)">🎯 單字測驗</button>
+    <button class="tab-btn" onclick="switchTab(4)">💬 片語整理</button>
+  </div>
+</div>
+
+<div class="main">
+  <!-- TAB 0: 全文翻譯 -->
+  <div id="tab-0">
+    <div class="chip-row" id="filter-chips"></div>
+    <div id="transcript-cards"></div>
+  </div>
+
+  <!-- TAB 1: 填空練習 -->
+  <div id="tab-1" style="display:none">
+    <p style="color:#999;font-size:14px;margin-bottom:22px;">根據課文內容，在空格中填入正確的英文單字。</p>
+    <div id="comprehension-section"></div>
+    <div id="fillblank-cards"></div>
+  </div>
+
+  <!-- TAB 2: 單字表 -->
+  <div id="tab-2" style="display:none">
+    <div class="chip-row" id="vocab-chips"></div>
+    <div id="vocab-grid"></div>
+  </div>
+
+  <!-- TAB 3: 單字測驗 -->
+  <div id="tab-3" style="display:none">
+    <p style="color:#999;font-size:14px;margin-bottom:22px;">從 Track 27、30、33 共 27 個單字中隨機抽取 12 題，根據中文釋義與例句拼出正確英文單字。</p>
+    <div id="quiz-container"></div>
+  </div>
+
+  <!-- TAB 4: 片語整理 -->
+  <div id="tab-4" style="display:none">
+    <div id="phrase-content"></div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+
+const tracks = [
+  {
+    id:"t26",track:"Track 26",part:"Part A",partTitle:"Getting Everything Set",
+    section:"Part A: Dialogue — Matt & Sam",color:"#27ae60",
+    speakers:{M:"Matt",S:"Sam"},
+    note:"Matt is helping his brother Sam prepare for an interview.",
+    paragraphs:[
+      {speaker:"M",en:"I have a feeling you'll get this job.",zh:"我有預感你會得到這份工作。"},
+      {speaker:"S",en:"Thanks. But interviews stress me out.",zh:"謝謝。但是面試讓我壓力很大。"},
+      {speaker:"M",en:"Just remember to be professional and polite. Oh, and smile!",zh:"只要記得表現得專業有禮貌就好了，還有，要微笑！"},
+      {speaker:"S",en:"I'll do my best, but sometimes I have trouble being myself in stressful situations.",zh:"我會盡力的，但有時候在壓力大的情況下，我很難做自己。"},
+      {speaker:"M",en:"Have you updated your résumé?",zh:"你更新履歷了嗎？"},
+      {speaker:"S",en:"Yes... ah! I forgot to include my e-mail address.",zh:"更新了……啊！我忘了寫上我的電子郵件地址。"},
+      {speaker:"M",en:"You'd better double-check it. You don't want any typos. Otherwise, you'll shoot yourself in the foot!",zh:"你最好再仔細檢查一遍。你可不希望有任何打字錯誤，否則你會搬石頭砸自己的腳！"},
+      {speaker:"S",en:"I'll be sure to do that. I also need to pick out the right suit, shirt, and tie.",zh:"我一定會的。我也需要挑選合適的西裝、襯衫和領帶。"},
+      {speaker:"M",en:"Definitely. Also, do you have a reference letter?",zh:"當然。另外，你有推薦信嗎？"},
+      {speaker:"S",en:"I have a list of people who can vouch for my experience and good work ethic.",zh:"我有一份名單，上面的人可以為我的工作經驗和良好職業道德作保證。"},
+      {speaker:"M",en:"I'm included, right? My praise could make a difference.",zh:"我在名單上，對吧？我的讚美應該會有幫助的。"},
+      {speaker:"S",en:"Not really. I don't think using my brother as a reference would be very convincing!",zh:"不盡然。我覺得用我哥哥當推薦人，說服力不太夠！"},
+    ],
+    blanks:[
+      {q:"But interviews ________ me ________.",a:"stress / out",zh:"使我壓力很大"},
+      {q:"Sometimes I have trouble being myself in ________ situations.",a:"stressful",zh:"壓力大的"},
+      {q:"Have you ________ your résumé?",a:"updated",zh:"更新"},
+      {q:"You'd better ________ it. You don't want any ________.",a:"double-check / typos",zh:"仔細核對 / 打字錯誤"},
+      {q:"I also need to pick out the right ________, shirt, and tie.",a:"suit",zh:"西裝"},
+      {q:"I have a list of people who can ________ for my experience and good work ________.",a:"vouch / ethic",zh:"擔保 / 職業道德"},
+      {q:"I don't think using my brother as a reference would be very ________!",a:"convincing",zh:"有說服力的"},
+    ],
+    comprehension:[
+      {q:"What is Sam's general reaction to interviews?",options:["He is usually confident.","They are stressful for him.","They make him excited.","He finds them a little boring."],answer:1},
+      {q:"What did Sam forget to include on his résumé?",options:["His telephone number","A list of references","His e-mail address","His education"],answer:2},
+    ],
+  },
+  {
+    id:"t28",track:"Track 28",part:"Part A",partTitle:"Getting Everything Set",
+    section:"III. Listening for Details",color:"#c0392b",speakers:null,
+    paragraphs:[{speaker:null,
+      en:"Hello. My name is Shannon Wang, and I'm applying for the position of personal secretary to the vice president. I have many skills and qualifications that I believe make me the right person for this job. First of all, I am fluent in three languages: Chinese, Japanese, and English. I am also familiar with computer programs, like PowerPoint and Microsoft Excel. I am certain you will find I am outgoing and have excellent people skills. Thanks for taking time out of your busy schedule to speak with me today. I hope you will give me a chance to prove myself in your organization.",
+      zh:"您好，我的名字是 Shannon Wang，我正在應徵副總裁個人秘書一職。我擁有許多技能與資歷，相信自己是這份工作的最佳人選。首先，我能流利使用三種語言：中文、日文和英文。我也熟悉電腦軟體，例如 PowerPoint 和 Microsoft Excel。我相信您會發現我個性外向、具備優秀的人際溝通能力。感謝您在百忙之中抽空與我面談。希望您能給我一個機會，讓我在貴公司證明自己的實力。",
+    }],
+    blanks:[
+      {q:"I'm applying for the position of ________ ________ to the vice president.",a:"personal secretary",zh:"個人秘書"},
+      {q:"I am ________ in three languages: Chinese, Japanese, and English.",a:"fluent",zh:"流利的"},
+      {q:"I am also ________ with computer programs, like PowerPoint and Microsoft Excel.",a:"familiar",zh:"熟悉的"},
+      {q:"I am certain you will find I am ________ and have excellent people skills.",a:"outgoing",zh:"外向的"},
+      {q:"I hope you will give me a chance to ________ myself in your organization.",a:"prove",zh:"證明"},
+    ],
+  },
+  {
+    id:"t29",track:"Track 29",part:"Part B",partTitle:"Talking about Yourself",
+    section:"Listen and Fill in the Blanks",color:"#8e44ad",
+    speakers:{B:"Becker (Personnel Manager)",S:"Sam (Interviewee)"},
+    paragraphs:[
+      {speaker:"B",en:"So, your résumé says you've worked at several companies.",zh:"所以，您的履歷上說您曾在多家公司工作過。"},
+      {speaker:"S",en:"Yes, and in my last job, I worked for DigiSky, so I know something about the tech industry.",zh:"是的，在我上一份工作中，我在 DigiSky 任職，因此我對科技業有一定的了解。"},
+      {speaker:"B",en:"That's good. How are your computer skills?",zh:"很好。您的電腦技能如何？"},
+      {speaker:"S",en:"I'm proficient in word processing, creating spreadsheets, and setting up databases. I also have experience making Web pages.",zh:"我精通文書處理、建立電子試算表和設定資料庫，也有製作網頁的經驗。"},
+      {speaker:"B",en:"Impressive. How would you describe yourself?",zh:"令人印象深刻。您會如何描述自己？"},
+      {speaker:"S",en:"I'm hardworking, organized, and work well with others.",zh:"我努力勤奮、做事有條理，也善於與他人合作。"},
+      {speaker:"B",en:"Where do you picture yourself in five years?",zh:"您預期自己五年後會在什麼職位？"},
+      {speaker:"S",en:"I want to be in a senior sales position with a tech company.",zh:"我希望能在科技公司擔任資深業務職位。"},
+      {speaker:"B",en:"And do you have any experience in sales?",zh:"那您有業務方面的經驗嗎？"},
+      {speaker:"S",en:"Actually, I don't. But I believe my personality and ability to learn fast will make me a good sales rep.",zh:"老實說，我沒有。但我相信我的個性以及快速學習的能力，可以讓我成為一位優秀的業務代表。"},
+      {speaker:"B",en:"I like your honesty. Some interviewees tend to exaggerate.",zh:"我喜歡您的誠實。有些面試者喜歡誇大其詞。"},
+      {speaker:"S",en:"I prefer to be honest. No one likes to be cheated, including potential customers.",zh:"我比較喜歡誠實。沒有人喜歡被欺騙，包括潛在客戶。"},
+    ],
+    blanks:[
+      {q:"I'm ________ in word processing, creating spreadsheets, and setting up databases.",a:"proficient",zh:"精通的"},
+      {q:"I also have experience ________ Web pages.",a:"making",zh:"製作"},
+      {q:"I'm hardworking, ________, and work well with others.",a:"organized",zh:"有條理的"},
+      {q:"I want to be in a ________ sales position with a tech company.",a:"senior",zh:"資深的"},
+      {q:"I believe my ________ and ability to learn fast will make me a good sales rep.",a:"personality",zh:"個性"},
+      {q:"Some ________ tend to exaggerate.",a:"interviewees",zh:"受面試者"},
+      {q:"No one likes to be cheated, including ________ customers.",a:"potential",zh:"潛在的"},
+    ],
+  },
+  {
+    id:"t31",track:"Track 31",part:"Part B",partTitle:"Talking about Yourself",
+    section:"II. Listening Practice",color:"#16a085",
+    speakers:{B:"Becker",S:"Sam"},
+    paragraphs:[
+      {speaker:"B",en:"Could you tell me more about your work experience?",zh:"您能多介紹一下您的工作經驗嗎？"},
+      {speaker:"S",en:"Sure. As you know, I have some experience in the tech industry. I mainly worked in the research department. But I was always interested in getting into sales.",zh:"當然。如您所知，我在科技業有一些經驗，主要在研究部門工作。但我一直對進入業務領域很有興趣。"},
+      {speaker:"B",en:"And finally, why do you think we should hire you?",zh:"最後，您為什麼認為我們應該錄用您？"},
+      {speaker:"S",en:"In addition to being hardworking and organized, I have a good memory for names. Most importantly, I am the right person for the job. If you give me a chance, you won't be disappointed.",zh:"除了努力勤奮、做事有條理之外，我對名字有很好的記憶力。最重要的是，我就是這份工作的最佳人選。如果您給我機會，您不會失望的。"},
+      {speaker:"B",en:"Good. I'm impressed by your confidence. When are you available for the job?",zh:"很好，我對您的自信印象深刻。您何時可以就職？"},
+      {speaker:"S",en:"Anytime after June 25th.",zh:"6月25日之後隨時都可以。"},
+      {speaker:"B",en:"Well then. We'll let you know of our decision by the end of the week.",zh:"好的，我們會在本週末前通知您我們的決定。"},
+      {speaker:"S",en:"All right. Thank you for your time.",zh:"好的，謝謝您撥冗接見我。"},
+    ],
+    blanks:[
+      {q:"I mainly worked in the ________ department.",a:"research",zh:"研究"},
+      {q:"I was always interested in getting into ________.",a:"sales",zh:"業務"},
+      {q:"In addition to being hardworking and ________, I have a good memory for names.",a:"organized",zh:"有條理的"},
+      {q:"I'm ________ by your confidence.",a:"impressed",zh:"印象深刻"},
+      {q:"We'll let you know of our decision by the end of the ________.",a:"week",zh:"週"},
+    ],
+  },
+  {
+    id:"t32",track:"Track 32",part:"Part C",partTitle:"Asking about the Job",
+    section:"Listen and Fill in the Blanks",color:"#e67e22",
+    speakers:{S:"Sam",B:"Becker"},
+    paragraphs:[
+      {speaker:"S",en:"Could you tell me about the company's future plans?",zh:"您能告訴我公司未來的計劃嗎？"},
+      {speaker:"B",en:"Yes, our big focus now is on Internet sales. It's all explained in our company brochure. Here.",zh:"是的，我們目前的重點在網路銷售，公司小冊子裡都有說明，給您。"},
+      {speaker:"S",en:"Thank you. And who would be my supervisor?",zh:"謝謝。那我的主管會是誰？"},
+      {speaker:"B",en:"You'd report to the assistant sales manager.",zh:"您將直接向業務副理匯報。"},
+      {speaker:"S",en:"I see. Does the job require much travel?",zh:"我了解了。這份工作需要經常出差嗎？"},
+      {speaker:"B",en:"Yes, our salespeople are on the road a lot, visiting potential customers. Any more questions?",zh:"是的，我們的業務人員經常在外面，拜訪潛在客戶。還有其他問題嗎？"},
+      {speaker:"S",en:"I can't think of any others at this time.",zh:"我目前想不到其他問題了。"},
+      {speaker:"B",en:"Well, let me introduce our compensation package to you. We offer our entry-level salespeople an annual salary of $30,000, plus full health insurance and two weeks' paid vacation.",zh:"好的，讓我向您介紹我們的薪酬福利方案。我們提供給初階業務人員的年薪為3萬美元，另附完整健康保險及兩週有薪假。"},
+      {speaker:"S",en:"That sounds good.",zh:"聽起來不錯。"},
+      {speaker:"B",en:"I've certainly enjoyed meeting you, Sam. You seem like a strong candidate for this position. I'll recommend you for a follow-up interview with the sales manager.",zh:"Sam，我很高興認識您。您看起來是這個職位的強力候選人。我會推薦您進行與業務經理的後續面試。"},
+      {speaker:"S",en:"Thank you very much.",zh:"非常感謝您。"},
+      {speaker:"B",en:"Good luck. Feel free to call me if you have any questions.",zh:"祝您好運。如有任何問題，請隨時來電。"},
+    ],
+    blanks:[
+      {q:"Our big ________ now is on Internet sales.",a:"focus",zh:"重點"},
+      {q:"It's all explained in our company ________.",a:"brochure",zh:"小冊子"},
+      {q:"You'd report to the assistant sales ________.",a:"manager",zh:"經理"},
+      {q:"Our salespeople are on the road a lot, visiting ________ customers.",a:"potential",zh:"潛在的"},
+      {q:"We offer our entry-level salespeople an ________ salary of $30,000.",a:"annual",zh:"年度的"},
+      {q:"You seem like a strong ________ for this position.",a:"candidate",zh:"候選人"},
+      {q:"I'll ________ you for a follow-up interview.",a:"recommend",zh:"推薦"},
+    ],
+  },
+  {
+    id:"t34",track:"Track 34",part:"Part C",partTitle:"Asking about the Job",
+    section:"III. Giving the Missing Words",color:"#2980b9",speakers:null,
+    paragraphs:[{speaker:null,
+      en:"Hello, this is Sam Willis. I'm just calling to follow up on last week's interview for a position at TimeSTOP. Would you be able to tell me if the position is still available? The reason I am calling is that I have had another job offer and would like to decide by week's end. Thanks again for considering me for the job. If you need any more information from me, I can be reached at 8665-3475. Once again, that is 8665-3475. OK. Bye-bye.",
+      zh:"您好，我是 Sam Willis。我打電話來是想詢問上週在 TimeSTOP 面試職位的後續情況。請問您能告訴我那個職位是否仍然有缺嗎？我打電話來的原因是，我收到了另一份工作邀約，希望在本週結束前做出決定。再次感謝您考慮讓我擔任這個職位。如果您需要我提供更多資訊，您可以撥 8665-3475 聯絡我。再說一次，號碼是 8665-3475。好的，再見。",
+    }],
+    blanks:[
+      {q:"I'm just calling to ________ up on last week's interview.",a:"follow",zh:"跟進/後續"},
+      {q:"Would you be able to tell me if the position is still ________?",a:"available",zh:"仍有缺的"},
+      {q:"I have had another job ________ and would like to decide by week's end.",a:"offer",zh:"邀約"},
+      {q:"Thanks again for ________ me for the job.",a:"considering",zh:"考慮"},
+      {q:"If you need any more ________ from me, I can be reached at 8665-3475.",a:"information",zh:"資訊"},
+    ],
+  },
+  {
+    id:"t37",track:"Track 37",part:"Review",partTitle:"Part C: Short Conversations",
+    section:"Listen and Answer the Questions",color:"#c0392b",
+    speakers:{M:"Mandy",J:"Jack"},
+    paragraphs:[
+      {speaker:"M",en:"May I ask what the office hours are?",zh:"請問辦公時間是幾點到幾點？"},
+      {speaker:"J",en:"Our office hours are nine to five thirty, Monday through Friday. I bet you're curious about the salary for this position.",zh:"我們的辦公時間是週一到週五，早上九點到下午五點半。我猜您一定很想知道這個職位的薪資吧。"},
+      {speaker:"M",en:"All right, I admit I am a little curious.",zh:"好吧，我承認我有一點好奇。"},
+      {speaker:"J",en:"Well, we offer a base salary of $24,000 a year for sales.",zh:"我們業務職位提供的底薪是年薪2萬4千美元。"},
+      {speaker:"M",en:"OK. And could you tell me about the benefits you offer?",zh:"好的。您能告訴我們提供的福利有哪些嗎？"},
+      {speaker:"J",en:"We have paid holidays, one week's paid vacation in the first year, a retirement plan, and bonuses if you meet sales targets.",zh:"我們提供帶薪假日、第一年一週的有薪年假、退休計劃，以及達成業績目標的獎金。"},
+    ],
+    blanks:[
+      {q:"Our office hours are nine to ________ ________, Monday through Friday.",a:"five thirty",zh:"五點半"},
+      {q:"We offer a ________ salary of $24,000 a year for sales.",a:"base",zh:"底薪"},
+      {q:"We have paid holidays, one week's paid ________ in the first year.",a:"vacation",zh:"假期"},
+      {q:"We have a ________ plan and bonuses if you meet sales targets.",a:"retirement",zh:"退休"},
+    ],
+  },
+];
+
+const SPEAKER_COLORS = {M:"#27ae60",S:"#e67e22",B:"#2980b9",J:"#8e44ad"};
+
+const vocabGroups = [
+  {track:"Track 27",color:"#27ae60",words:[
+    {word:"stressful",pron:"/ˈstresfəl/",pos:"adj.",zh:"壓力大的、緊張的",ex:"Being a parent can be a very stressful experience."},
+    {word:"update",pron:"/ʌpˈdeɪt/",pos:"v.",zh:"更新",ex:"J.R. updates his blog at least once a week."},
+    {word:"double-check",pron:"/ˌdʌblˈtʃek/",pos:"v.",zh:"再次確認、仔細核對",ex:"Ken paid an editor to double-check his essay."},
+    {word:"typo",pron:"/ˈtaɪpoʊ/",pos:"n.",zh:"打字錯誤、排版錯誤",ex:"The article was full of typos. I couldn't understand what the writer wanted to say."},
+    {word:"suit",pron:"/suːt/",pos:"n.",zh:"西裝、套裝",ex:"Ben wears a black suit to work every day."},
+    {word:"definitely",pron:"/ˈdefɪnɪtli/",pos:"adv.",zh:"絕對地、肯定地",ex:"Will is definitely one of the best workers we have ever had."},
+    {word:"ethic",pron:"/ˈeθɪk/",pos:"n.",zh:"道德、職業道德",ex:"Tiffany has a great work ethic. She seldom leaves the office before eight."},
+    {word:"praise",pron:"/preɪz/",pos:"n., v.",zh:"讚美、稱讚",ex:"Sharon gave Nick praise for doing a good job."},
+    {word:"convincing",pron:"/kənˈvɪnsɪŋ/",pos:"adj.",zh:"有說服力的",ex:"The story is quite convincing. You should read it."},
+  ]},
+  {track:"Track 30",color:"#c0392b",words:[
+    {word:"personnel",pron:"/ˌpɜːrsəˈnel/",pos:"n.",zh:"人事部門 (HR)",ex:"If you want to apply, go to personnel and ask for an application."},
+    {word:"proficient",pron:"/prəˈfɪʃənt/",pos:"adj.",zh:"精通的、熟練的",ex:"Many people living in Central Europe are proficient in three languages."},
+    {word:"impressive",pron:"/ɪmˈpresɪv/",pos:"adj.",zh:"令人印象深刻的",ex:"Anna's speech was impressive."},
+    {word:"organized",pron:"/ˈɔːrɡənaɪzd/",pos:"adj.",zh:"有條理的",ex:"As a tour leader, you need to be very organized."},
+    {word:"senior",pron:"/ˈsiːnjər/",pos:"adj.",zh:"資深的、高階的",ex:"My uncle is a senior manager in this law firm."},
+    {word:"personality",pron:"/ˌpɜːrsəˈnæləti/",pos:"n.",zh:"個性、人格",ex:"To be a talk show host, you need to have an outgoing personality."},
+    {word:"rep",pron:"/rep/",pos:"n.",zh:"業務代表",ex:"One of our sales reps will pick you up at the airport."},
+    {word:"interviewee",pron:"/ˌɪntərvjuˈiː/",pos:"n.",zh:"受面試者",ex:"During the interview, the interviewee became so nervous that he began to shake."},
+    {word:"exaggerate",pron:"/ɪɡˈzædʒəreɪt/",pos:"v.",zh:"誇大、誇張",ex:"I didn't sleep for three days. I'm not exaggerating."},
+    {word:"potential",pron:"/pəˈtenʃəl/",pos:"adj.",zh:"潛在的",ex:"Potential customers for this new computer game are males under the age of 25."},
+  ]},
+  {track:"Track 33",color:"#2980b9",words:[
+    {word:"focus",pron:"/ˈfoʊkəs/",pos:"n.",zh:"焦點、重點",ex:"Our main focus is helping jobless people get back to work."},
+    {word:"brochure",pron:"/broʊˈʃʊr/",pos:"n.",zh:"小冊子",ex:"As you can see from the brochure, the hotel has two swimming pools."},
+    {word:"supervisor",pron:"/ˈsuːpərvaɪzər/",pos:"n.",zh:"主管、督導",ex:"If you're unhappy with our policy, I can let you speak to my supervisor."},
+    {word:"annual",pron:"/ˈænjuəl/",pos:"adj.",zh:"每年的、年度的",ex:"I'm attending the annual stockholders' meeting."},
+    {word:"insurance",pron:"/ɪnˈʃʊrəns/",pos:"n.",zh:"保險",ex:"Do you have insurance on your car?"},
+    {word:"candidate",pron:"/ˈkændədet/",pos:"n.",zh:"候選人、求職者",ex:"We have several candidates for the position."},
+    {word:"recommend",pron:"/ˌrekəˈmend/",pos:"v.",zh:"推薦",ex:"Can you recommend a good lawyer to me?"},
+    {word:"follow-up",pron:"/ˈfoʊloʊʌp/",pos:"adj.",zh:"後續的",ex:"Carrie made a follow-up visit to the hospital a week after her first trip."},
+  ]},
+];
+
+const allVocab = vocabGroups.flatMap(g => g.words);
+
+const phraseGroups = [
+  {track:"Track 27",color:"#27ae60",
+    items:[
+      {phrase:"stress sb out",zh:"使某人壓力很大",ex:"Losing money on the stock market has stressed Jeff out."},
+      {phrase:"shoot oneself in the foot",zh:"自毀前程、搬石頭砸自己的腳",ex:"Don't shoot yourself in the foot by telling one of your bad jokes."},
+      {phrase:"vouch for",zh:"為…擔保、保證",ex:"I can vouch for Christopher's character. He is very honest."},
+    ],
+    patterns:[
+      {pattern:"have trouble / difficulty / a hard time + V-ing",ex:"Tim has trouble getting to work on time because he has to take his son to school first."},
+      {pattern:"had better (not) + V.",ex:"You'd better wear a suit to the interview."},
+    ],
+  },
+  {track:"Track 30 / 33",color:"#c0392b",
+    items:[
+      {phrase:"set up",zh:"設置、建立",ex:"The Internet provider set up a booth in the mall to promote its services."},
+      {phrase:"pick up",zh:"接送（某人）",ex:"One of our sales reps will pick you up at the airport."},
+      {phrase:"drop off",zh:"送（某人）抵達某地",ex:"I need a shuttle to drop me off at the airport."},
+      {phrase:"on the road",zh:"在外出差、奔波",ex:"Our salespeople will be on the road for the next two weeks."},
+      {phrase:"feel free to + V",zh:"隨時歡迎…、請隨意…",ex:"Feel free to look around the office and talk to people."},
+    ],
+    patterns:[
+      {pattern:"have experience + V-ing / in + N",ex:"I have a lot of experience dealing with children. / Rick has extensive experience in the publishing industry."},
+    ],
+  },
+];
+
+const compensationItems = [
+  ["Annual Salary","年薪"],["Health Insurance","健康保險"],["Paid Vacation","有薪假"],
+  ["Dental Insurance","牙科保險"],["Stock Options","股票選擇權"],["Bonuses","獎金"],
+  ["Retirement Plans","退休計劃"],["Workers' Compensation","勞工保險"],
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let currentTab = 0;
+let transcriptFilter = "all";
+let vocabFilter = "all";
+let fillState = {}; // trackId -> {answers:[], checked:bool, showHints:bool}
+let compState = {}; // selected:[], checked:bool
+let vocabFlipped = {};
+let quizPool = [], quizIdx = 0, quizInput = "", quizResult = null, quizScore = 0, quizDone = false;
+
+function initFillState() {
+  tracks.forEach(t => {
+    fillState[t.id] = { answers: t.blanks.map(() => ""), checked: false, showHints: false };
+  });
+  compState = { selected: [null, null], checked: false };
+}
+initFillState();
+
+function shuffleQuiz() {
+  quizPool = [...allVocab].sort(() => Math.random() - 0.5).slice(0, 12);
+  quizIdx = 0; quizInput = ""; quizResult = null; quizScore = 0; quizDone = false;
+}
+shuffleQuiz();
+
+// ── TAB SWITCHING ─────────────────────────────────────────────────────────────
+function switchTab(n) {
+  document.getElementById(`tab-${currentTab}`).style.display = "none";
+  document.querySelectorAll(".tab-btn")[currentTab].classList.remove("active");
+  currentTab = n;
+  document.getElementById(`tab-${n}`).style.display = "block";
+  document.querySelectorAll(".tab-btn")[n].classList.add("active");
+  renderTab(n);
+}
+
+function renderTab(n) {
+  if (n === 0) renderTranscript();
+  if (n === 1) renderFillBlank();
+  if (n === 2) renderVocab();
+  if (n === 3) renderQuiz();
+  if (n === 4) renderPhrases();
+}
+
+// ── TRANSCRIPT ────────────────────────────────────────────────────────────────
+function renderTranscript() {
+  // chips
+  const cr = document.getElementById("filter-chips");
+  cr.innerHTML = chipHTML("all","全部","#555", transcriptFilter==="all");
+  tracks.forEach(t => cr.innerHTML += chipHTML(t.id, t.track, t.color, transcriptFilter===t.id));
+
+  const filtered = transcriptFilter === "all" ? tracks : tracks.filter(t => t.id === transcriptFilter);
+  const container = document.getElementById("transcript-cards");
+  container.innerHTML = filtered.map(t => transcriptCardHTML(t)).join("");
+}
+
+function chipHTML(val, label, color, active) {
+  const bg = active ? color : "transparent";
+  const col = active ? "#fff" : color;
+  return `<button class="chip${active?" active":""}" style="border-color:${color};background:${bg};color:${col}" onclick="setFilter('${val}')">${label}</button>`;
+}
+
+function setFilter(val) {
+  transcriptFilter = val;
+  renderTranscript();
+}
+
+function transcriptCardHTML(t) {
+  const speakersHTML = t.speakers
+    ? `<div class="speakers-row">${Object.entries(t.speakers).map(([k,v])=>`<span class="speaker-label" style="color:${SPEAKER_COLORS[k]||"#555"}"><b>${k}:</b> ${v}</span>`).join("")}</div>`
+    : "";
+  const noteHTML = t.note ? `<div class="card-note">📌 ${t.note}</div>` : "";
+  const linesHTML = t.paragraphs.map(p => {
+    if (!p.speaker) return `<div class="dialogue-line"><span class="mono-text">${p.en}</span><div class="line-zh" id="zh-${t.id}-mono">${p.zh}</div></div>`;
+    return `<div class="dialogue-line">
+      <span class="speaker-tag" style="color:${SPEAKER_COLORS[p.speaker]||"#333"}">${p.speaker}:</span>
+      <span class="line-en">${p.en}</span>
+      <div class="line-zh">${p.zh}</div>
+    </div>`;
+  }).join("");
+  return `<div class="card" id="card-${t.id}">
+    <div class="card-header">
+      <span class="badge" style="background:${t.color}">${t.track}</span>
+      <span class="badge" style="background:#555">${t.part}</span>
+      <span style="color:#999;font-size:13px">${t.section}</span>
+    </div>
+    <div class="card-title" style="color:${t.color}">${t.partTitle}</div>
+    ${noteHTML}${speakersHTML}
+    <div id="lines-${t.id}">${linesHTML}</div>
+    <button class="toggle-zh-btn" id="zhbtn-${t.id}" style="border-color:${t.color};color:${t.color}" onclick="toggleZh('${t.id}','${t.color}')">顯示中文翻譯 ▼</button>
+  </div>`;
+}
+
+function toggleZh(id, color) {
+  const card = document.getElementById(`card-${id}`);
+  const zhLines = card.querySelectorAll(".line-zh");
+  const btn = document.getElementById(`zhbtn-${id}`);
+  const showing = btn.dataset.showing === "1";
+  zhLines.forEach(el => el.style.display = showing ? "none" : "block");
+  btn.dataset.showing = showing ? "0" : "1";
+  btn.style.background = showing ? "transparent" : color;
+  btn.style.color = showing ? color : "#fff";
+  btn.textContent = showing ? "顯示中文翻譯 ▼" : "隱藏中文翻譯 ▲";
+}
+
+// ── FILL BLANK ────────────────────────────────────────────────────────────────
+function renderFillBlank() {
+  renderComprehension();
+  const container = document.getElementById("fillblank-cards");
+  container.innerHTML = tracks.map(t => fillCardHTML(t)).join("");
+}
+
+function isCorrect(ans, blank) {
+  return blank.a.split(" / ").map(s=>s.trim().toLowerCase()).includes(ans.trim().toLowerCase());
+}
+
+function fillCardHTML(t) {
+  const st = fillState[t.id];
+  const blanksHTML = t.blanks.map((b, i) => {
+    const parts = b.q.split("________");
+    const ans = st.answers[i];
+    const checked = st.checked;
+    const ok = checked && isCorrect(ans, b);
+    const wrong = checked && !isCorrect(ans, b);
+    let inputClass = "blank-input";
+    if (ok) inputClass += " correct";
+    if (wrong) inputClass += " wrong";
+    const disabled = checked ? "disabled" : "";
+    const inputsHTML = parts.map((part, pi) =>
+      pi < parts.length - 1
+        ? `${part}<input class="${inputClass}" value="${esc(ans)}" ${disabled} oninput="updateAnswer('${t.id}',${i},this.value)" onkeydown="if(event.key==='Enter')checkAnswers('${t.id}')" style="width:160px">`
+        : part
+    ).join("");
+    const hint = st.showHints && !checked ? `<div class="blank-hint">💡 ${b.zh}</div>` : "";
+    const fb = checked
+      ? (ok ? `<div class="blank-feedback" style="color:var(--green)">✓ 答對了！</div>`
+             : `<div class="blank-feedback" style="color:var(--red)">✗ 正確答案：<b>${b.a}</b>（${b.zh}）</div>`)
+      : "";
+    return `<div class="blank-item"><span class="blank-num">${i+1}.</span><span class="blank-sentence">${inputsHTML}</span>${hint}${fb}</div>`;
+  }).join("");
+
+  const score = t.blanks.filter((b,i) => isCorrect(st.answers[i],b)).length;
+  let btnsHTML;
+  if (!st.checked) {
+    btnsHTML = `
+      <button class="btn-primary" style="background:${t.color}" onclick="checkAnswers('${t.id}')">批改答案</button>
+      <button class="btn-outline" style="border-color:${t.color};color:${t.color}" onclick="toggleHints('${t.id}')">${st.showHints?"隱藏提示":"💡 顯示提示"}</button>`;
+  } else {
+    const scoreColor = score===t.blanks.length?"#27ae60":score>=Math.ceil(t.blanks.length/2)?"#e67e22":"#c0392b";
+    btnsHTML = `
+      <span class="score-pill" style="background:${scoreColor}">得分：${score} / ${t.blanks.length} ${score===t.blanks.length?"🎉":""}</span>
+      <button class="btn-reset" onclick="resetFill('${t.id}')">重新作答</button>`;
+  }
+  return `<div class="card">
+    <div class="card-header"><span class="badge" style="background:${t.color}">${t.track}</span><span style="font-weight:700;color:#333;font-size:15px">✏️ 單字填空練習</span></div>
+    ${blanksHTML}
+    <div class="btn-row">${btnsHTML}</div>
+  </div>`;
+}
+
+function updateAnswer(trackId, idx, val) {
+  fillState[trackId].answers[idx] = val;
+}
+function checkAnswers(trackId) {
+  fillState[trackId].checked = true;
+  document.getElementById("fillblank-cards").innerHTML = tracks.map(t => fillCardHTML(t)).join("");
+  if (trackId === "t26") renderComprehension();
+}
+function toggleHints(trackId) {
+  fillState[trackId].showHints = !fillState[trackId].showHints;
+  document.getElementById("fillblank-cards").innerHTML = tracks.map(t => fillCardHTML(t)).join("");
+}
+function resetFill(trackId) {
+  const t = tracks.find(x=>x.id===trackId);
+  fillState[trackId] = { answers: t.blanks.map(()=>""), checked: false, showHints: false };
+  document.getElementById("fillblank-cards").innerHTML = tracks.map(t => fillCardHTML(t)).join("");
+}
+
+// ── COMPREHENSION ─────────────────────────────────────────────────────────────
+function renderComprehension() {
+  const t = tracks.find(x=>x.id==="t26");
+  const st = compState;
+  const score = st.selected.filter((s,i)=>s===t.comprehension[i].answer).length;
+  const questionsHTML = t.comprehension.map((q,qi)=>{
+    const optsHTML = q.options.map((opt,oi)=>{
+      const isAns = oi===q.answer, isSel = st.selected[qi]===oi;
+      let cls = "comp-option";
+      if (st.checked) { if(isAns) cls+=" correct"; else if(isSel&&!isAns) cls+=" wrong"; }
+      else if (isSel) cls+=" selected";
+      const tick = st.checked&&isAns?" ✓":"";
+      return `<button class="${cls}" onclick="selectComp(${qi},${oi})">${String.fromCharCode(65+oi)}. ${opt}${tick}</button>`;
+    }).join("");
+    return `<div class="comp-q">${qi+1}. ${q.q}</div><div class="comp-options">${optsHTML}</div>`;
+  }).join("");
+  const allSelected = !st.selected.includes(null);
+  let btnsHTML;
+  if (!st.checked) {
+    const dis = allSelected?"":"disabled style=\"background:#ddd;cursor:not-allowed\"";
+    btnsHTML = `<button class="btn-primary" style="background:${t.color}" ${dis} onclick="checkComp()">批改答案</button>`;
+  } else {
+    const scoreColor = score===2?"#27ae60":"#e67e22";
+    btnsHTML = `<span class="score-pill" style="background:${scoreColor}">得分：${score} / 2 ${score===2?"🎉":""}</span>
+      <button class="btn-reset" onclick="resetComp()">重新作答</button>`;
+  }
+  document.getElementById("comprehension-section").innerHTML = `<div class="card">
+    <div class="card-header"><span class="badge" style="background:${t.color}">${t.track}</span><span style="font-weight:700;color:#333;font-size:15px">🎧 Listening Comprehension</span></div>
+    ${questionsHTML}
+    <div class="btn-row">${btnsHTML}</div>
+  </div>`;
+}
+function selectComp(qi, oi) {
+  if (compState.checked) return;
+  compState.selected[qi] = oi;
+  renderComprehension();
+}
+function checkComp() { compState.checked = true; renderComprehension(); }
+function resetComp() { compState = {selected:[null,null],checked:false}; renderComprehension(); }
+
+// ── VOCAB ──────────────────────────────────────────────────────────────────────
+function renderVocab() {
+  const cr = document.getElementById("vocab-chips");
+  cr.innerHTML = chipHTML2("all","全部","#555",vocabFilter==="all");
+  vocabGroups.forEach(g => cr.innerHTML += chipHTML2(g.track,g.track,g.color,vocabFilter===g.track));
+
+  const filtered = vocabFilter==="all" ? vocabGroups : vocabGroups.filter(g=>g.track===vocabFilter);
+  document.getElementById("vocab-grid").innerHTML = filtered.map(g=>{
+    const cards = g.words.map((v,i)=>{
+      const key = g.track+i;
+      const flipped = !!vocabFlipped[key];
+      if (!flipped) {
+        return `<div class="vocab-card front" onclick="flipVocab('${key}')">
+          <div><div class="vocab-word" style="color:${g.color}">${v.word}</div><div class="vocab-meta">${v.pron} ${v.pos}</div></div>
+          <div class="vocab-flip-hint">點擊翻面 →</div>
+        </div>`;
+      } else {
+        return `<div class="vocab-card back" onclick="flipVocab('${key}')">
+          <div class="vocab-zh">${v.zh}</div>
+          <div class="vocab-ex">${v.ex}</div>
+          <div class="vocab-back-hint">← 點擊返回</div>
+        </div>`;
+      }
+    }).join("");
+    return `<div class="vocab-section">
+      <div class="vocab-section-header">
+        <span class="badge" style="background:${g.color}">${g.track}</span>
+        <span class="vocab-count">${g.words.length} 個單字</span>
+      </div>
+      <div class="vocab-grid">${cards}</div>
+    </div>`;
+  }).join("");
+}
+
+function chipHTML2(val, label, color, active) {
+  const bg = active ? color : "transparent";
+  const col = active ? "#fff" : color;
+  return `<button class="chip${active?" active":""}" style="border-color:${color};background:${bg};color:${col}" onclick="setVocabFilter('${val}')">${label}</button>`;
+}
+function setVocabFilter(val) { vocabFilter = val; renderVocab(); }
+function flipVocab(key) { vocabFlipped[key] = !vocabFlipped[key]; renderVocab(); }
+
+// ── QUIZ ───────────────────────────────────────────────────────────────────────
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  if (quizDone) {
+    const emoji = quizScore>=10?"🏆":quizScore>=7?"👍":"💪";
+    const msg = quizScore>=10?"太厲害了！":quizScore>=7?"表現不錯，繼續加油！":"多練習幾次吧！";
+    container.innerHTML = `<div class="quiz-done">
+      <div class="quiz-done-emoji">${emoji}</div>
+      <div class="quiz-done-title">測驗完成！</div>
+      <div class="quiz-done-score" style="color:${quizScore>=10?"var(--green)":"var(--orange)"}">${quizScore} / ${quizPool.length}</div>
+      <div class="quiz-done-msg">${msg}</div>
+      <button class="quiz-retry" onclick="restartQuiz()">再測一次</button>
+    </div>`; return;
+  }
+  const v = quizPool[quizIdx];
+  const pct = Math.round((quizIdx / quizPool.length) * 100);
+  const exMasked = v.ex.replace(new RegExp(`\\b${v.word.replace(/[-]/g,'\\-')}\\b`,"gi"), "______");
+  const resHTML = quizResult==="ok"
+    ? `<div class="quiz-result ok">✓ 正確！答案：${v.word}</div>`
+    : quizResult==="no"
+    ? `<div class="quiz-result no">✗ 正確答案是：<b>${v.word}</b></div>` : "";
+  const inputCls = quizResult==="ok"?"quiz-input ok":quizResult==="no"?"quiz-input no":"quiz-input";
+  const actionBtn = !quizResult
+    ? `<button class="btn-full" style="background:var(--red)" onclick="checkQuiz()">確認答案</button>`
+    : `<button class="btn-full" style="background:#2c3e50" onclick="nextQuiz()">下一題 →</button>`;
+  container.innerHTML = `<div class="quiz-wrap">
+    <div class="quiz-meta">
+      <span class="quiz-counter">第 ${quizIdx+1} / ${quizPool.length} 題</span>
+      <span class="quiz-score-badge">得分 ${quizScore}</span>
+    </div>
+    <div class="quiz-progress"><div class="quiz-progress-bar" style="width:${pct}%"></div></div>
+    <div class="quiz-card">
+      <div class="quiz-pron">${v.pron} ${v.pos}</div>
+      <div class="quiz-zh">${v.zh}</div>
+      <div class="quiz-example">${exMasked}</div>
+    </div>
+    <input class="${inputCls}" id="quiz-input" value="${esc(quizInput)}" placeholder="輸入英文單字後按 Enter…" ${quizResult?"disabled":""} oninput="quizInput=this.value" onkeydown="if(event.key==='Enter'&&!quizResult)checkQuiz()">
+    ${resHTML}
+    <div class="btn-row">${actionBtn}</div>
+  </div>`;
+  if (!quizResult) { const inp = document.getElementById("quiz-input"); if(inp) inp.focus(); }
+}
+function checkQuiz() {
+  const v = quizPool[quizIdx];
+  const ok = quizInput.trim().toLowerCase() === v.word.toLowerCase();
+  if (ok) quizScore++;
+  quizResult = ok ? "ok" : "no";
+  renderQuiz();
+}
+function nextQuiz() {
+  if (quizIdx+1 >= quizPool.length) { quizDone = true; }
+  else { quizIdx++; quizInput=""; quizResult=null; }
+  renderQuiz();
+}
+function restartQuiz() { shuffleQuiz(); renderQuiz(); }
+
+// ── PHRASES ───────────────────────────────────────────────────────────────────
+function renderPhrases() {
+  const html = phraseGroups.map(pg=>{
+    const items = pg.items.map(p=>`<div class="phrase-card" style="border-left-color:${pg.color}">
+      <div class="phrase-header">
+        <span class="phrase-word" style="color:${pg.color}">${p.phrase}</span>
+        <span class="phrase-zh-tag">${p.zh}</span>
+      </div>
+      <div class="phrase-ex">📝 ${p.ex}</div>
+    </div>`).join("");
+    const patterns = pg.patterns ? `
+      <div style="display:flex;align-items:center;gap:10px;margin:22px 0 14px">
+        <span class="badge" style="background:${pg.color}">${pg.track}</span>
+        <span style="font-weight:700;color:#444;font-size:15px">句型練習</span>
+      </div>
+      ${pg.patterns.map(sp=>`<div class="pattern-card">
+        <div class="pattern-tag" style="background:${pg.color}">${sp.pattern}</div>
+        <div class="pattern-ex">• ${sp.ex}</div>
+      </div>`).join("")}` : "";
+    return `<div style="margin-bottom:36px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+        <span class="badge" style="background:${pg.color}">${pg.track}</span>
+        <span style="font-weight:700;color:#444;font-size:15px">重要片語</span>
+      </div>
+      ${items}${patterns}
+    </div>`;
+  }).join("");
+  const compBox = `<div class="compensation-box">
+    <div class="compensation-title">💼 Compensation Package 薪酬福利方案</div>
+    <div class="compensation-grid">
+      ${compensationItems.map(([en,zh])=>`<div class="comp-item"><div class="comp-item-en">${en}</div><div class="comp-item-zh">${zh}</div></div>`).join("")}
+    </div>
+  </div>`;
+  document.getElementById("phrase-content").innerHTML = html + compBox;
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function esc(s) { return s.replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderTranscript();
+</script>
+</body>
+</html>
